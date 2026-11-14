@@ -686,25 +686,150 @@ nav a.active,.sub-toggle.active{color:var(--nav-hover);box-shadow:inset 0 -3px 0
 @keyframes cnFade{from{opacity:0}}
 @keyframes cnPing{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:scale(2)}}
 @media (prefers-reduced-motion:reduce){.cn,.constel .ln{animation:none}.cn.ping::after{animation:none;display:none}}
+
+/* ===== Rediseño v3: página propia, sin barra lateral. La red (nodos unidos por una línea) es el hilo conductor ===== */
+/* Estructura: una sola columna a todo el ancho */
+.main{grid-template-columns:minmax(0,1fr)}
+.tlink{color:var(--brand-ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.tlink:hover{color:var(--brand)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.sec-head h2{margin-bottom:0}
+
+/* Etiquetas en minúsculas normales (sin mayúsculas espaciadas) */
+.eyebrow,.tag,.cd span,.ev-date span{text-transform:none;letter-spacing:0}
+.eyebrow{font-size:15px}
+.tag{font-size:13px}
+.cd span{font-size:12px}
+
+/* Portada: primera diapositiva */
+.s1 .copy h2{max-width:13ch}
+.s1 .copy p{max-width:46ch}
+.solo-ancho{display:none}
+@media (min-width:1120px){.solo-ancho{display:inline}}
+
+/* Inicio: bienvenida + próximo evento */
+.home-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}
+#v-inicio .home-intro h2{font:900 clamp(30px,4.2vw,46px)/1.04 var(--font-display);letter-spacing:-.02em;max-width:16ch;margin-bottom:20px}
+#v-inicio .home-next h2{font:700 18px/1.3 var(--font-body,Arial,sans-serif);color:var(--fg);letter-spacing:0;margin:8px 0 0}
+#v-inicio .home-next .next{grid-template-columns:minmax(0,1fr);margin:14px 0 16px;padding:24px}
+#v-inicio .home-next .cd .u{flex:1}
+#v-inicio .home-next .more{margin-top:0}
+.accesos{margin:0 0 18px}
+.accesos b{display:block;margin-bottom:10px}
+#news-home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:22px}
+#news-home li{display:block;border-bottom:0;border-top:2px solid var(--fg);padding:16px 0 0}
+#news-home time{display:block;margin-bottom:10px}
+#news-home h3{margin:8px 0 6px}
+@media (max-width:900px){#news-home{grid-template-columns:minmax(0,1fr);gap:26px}}
+@media (max-width:900px){.home-top{grid-template-columns:minmax(0,1fr);gap:40px}}
+
+/* Quiénes somos */
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}
+.about .sub-title{margin-top:0;font-size:22px;color:var(--fg)}
+.about-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+@media (max-width:900px){.about{grid-template-columns:minmax(0,1fr);gap:8px}.about .sub-title{margin-top:28px}}
+
+/* Ejes: tres nodos unidos (círculo y cuadrado redondeado, como el símbolo del logo) */
+.ejes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:22px}
+.ejes>div{position:relative;padding-top:40px;border:0}
+.ejes>div::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:var(--surface);border:6px solid var(--brand);z-index:1}
+.ejes>div:nth-child(2)::before{border-radius:8px}
+.ejes>div::after{content:"";position:absolute;left:24px;right:-40px;top:10px;height:4px;background:var(--cyan)}
+.ejes>div:last-child::after{display:none}
+@media (max-width:720px){
+  .ejes{grid-template-columns:minmax(0,1fr);gap:26px}
+  .ejes>div{padding:0 0 0 42px}
+  .ejes>div::after{left:10px;right:auto;top:24px;bottom:-26px;width:4px;height:auto}
+}
+
+/* Actividades: línea de tiempo (cada fecha es un nodo de la línea) */
+.evlist{margin-top:10px;max-width:920px}
+.ev{position:relative;border-bottom:0;padding:14px 0}
+.ev::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:4px;background:var(--cyan)}
+.ev:first-child::before{top:50%}
+.ev:last-child::before{bottom:50%}
+.ev-date{position:relative;z-index:1;background:var(--surface);border:3px solid var(--brand);border-radius:14px;box-sizing:border-box}
+.ev .tag{background:var(--soft);padding:2px 10px;border-radius:99px}
+@media (max-width:640px){.ev::before{left:26px}}
+
+/* Cursos: catálogo en filas (antes tarjetas iguales) */
+.courses{display:block;margin-top:14px;border-top:2px solid var(--fg)}
+.course{display:grid;grid-template-columns:210px minmax(0,1fr) auto;grid-template-areas:"modo titulo accion" "meta texto accion";gap:4px 28px;align-items:start;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:22px 0}
+.course .tag{grid-area:modo;justify-self:start;background:var(--soft);padding:2px 10px;border-radius:99px;margin-top:2px}
+.course h3{grid-area:titulo}
+.course p{grid-area:texto;max-width:64ch}
+.course .meta{grid-area:meta;font-size:14px}
+.course .link{grid-area:accion;align-self:center}
+@media (max-width:720px){
+  .course{grid-template-columns:minmax(0,1fr);grid-template-areas:"modo" "titulo" "texto" "meta" "accion";gap:6px}
+  .course .link{justify-self:start;align-self:start}
+}
+
+/* Boletín y listas a todo el ancho */
+.news li{grid-template-columns:130px minmax(0,1fr)}
+.news .tag{background:var(--soft);padding:2px 10px;border-radius:99px}
+@media (max-width:640px){.news li{grid-template-columns:minmax(0,1fr)}}
+
+/* Congresos: aviso sencillo, sin barra de progreso ni pasos de relleno */
+.cong{text-align:left;padding:44px clamp(22px,5vw,56px)}
+.cong .page-title{margin:0 0 10px}
+.cong .lead{max-width:52ch;margin:0 0 26px}
+.actions-row{justify-content:flex-start}
+
+/* Directiva: foto a la izquierda y cargos a la derecha en pantallas anchas */
+@media (min-width:1000px){
+  #v-directiva>section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:44px;align-items:start}
+  #v-directiva>section>.dir-head,#v-directiva>section>p.body{grid-column:1/-1}
+  #v-directiva .dir-group{margin:22px 0 0;max-width:none}
+  #v-directiva .dir-list{grid-template-columns:minmax(0,1fr);gap:14px}
+  #v-directiva .dir-card,#v-directiva .dir-card:not(.dir-first){flex-direction:row;text-align:left;justify-content:flex-start;padding:14px 18px}
+  #v-directiva .dir-card:not(.dir-first) .dir-info{justify-items:start}
+  #v-directiva .dir-card.sin-foto .dir-foto,#v-directiva .dir-card.sin-foto.dir-first .dir-foto{width:150px;height:88px;flex:none}
+}
+
+/* Contacto */
+.contact{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+@media (max-width:900px){.contact{grid-template-columns:minmax(0,1fr);gap:28px}}
+
+/* Cinta de institutos: los logos como nodos sobre una línea, antes del pie */
+.cinta{padding:38px 0 44px;border-top:1px solid var(--line);overflow:hidden}
+.cinta-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:20px}
+.cinta-head h2{font:900 clamp(20px,2.6vw,26px)/1.15 var(--font-display);color:var(--brand-ink);letter-spacing:-.01em}
+.cinta-view{position:relative;overflow:hidden;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cinta-view::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:var(--cyan)}
+.cinta-track{position:relative;display:flex;gap:30px;width:max-content;animation:cinta 120s linear infinite}
+.cinta:hover .cinta-track,.cinta:focus-within .cinta-track{animation-play-state:paused}
+.ci{flex:none;width:132px;height:78px;padding:10px 14px;display:grid;place-items:center;background:#fff;border:3px solid var(--brand);border-radius:20px;cursor:pointer;transition:transform .18s,border-color .18s}
+.ci:nth-child(even){border-radius:39px}
+.ci img{max-width:98px;max-height:52px;width:auto;height:auto;object-fit:contain;display:block}
+.ci span{font:700 15px var(--font-display);color:var(--brand-ink)}
+.ci:hover,.ci:focus-visible{transform:scale(1.07);border-color:var(--cyan)}
+@keyframes cinta{to{transform:translateX(calc(-50% - 15px))}}
+@media (max-width:640px){.ci{width:108px;height:64px;border-radius:16px;padding:8px 12px}.ci img{max-width:80px;max-height:42px}.ci:nth-child(even){border-radius:32px}.cinta-track{gap:22px}@keyframes cinta{to{transform:translateX(calc(-50% - 11px))}}}
+@media (prefers-reduced-motion:reduce){
+  .cinta-track{animation:none}
+  .cinta-view{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .ci[aria-hidden]{display:none}
+}
+
+/* Pie: las secciones en dos columnas (ocupa menos alto) */
+.foot ul{grid-template-columns:repeat(2,minmax(0,max-content));column-gap:36px}
 </style>
 </head>
 <body>
 <noscript><p class="nojs">Esta página necesita JavaScript activado para mostrarse completa.</p></noscript>
-<!-- >>> CARRUSEL DE INICIO: banner con diapositivas y botones de acceso al evento (los enlaces se editan en DATOS.enlaces) -->
+<!-- >>> CARRUSEL DE INICIO: banner con 4 diapositivas; la primera lleva la red de logos de los institutos -->
 <section class="hero" id="hero-inicio" aria-roledescription="carrusel" aria-label="Destacados de la red" style="--delay:5s">
   <div class="viewport" id="viewport">
     <div class="track" id="track">
 
       <article class="slide s1" role="group" aria-roledescription="diapositiva" aria-label="1 de 4">
         <div class="wrap"><div class="copy">
-          <span class="eyebrow">Accesos al evento</span>
-          <h2>Todo el congreso en un solo lugar</h2>
-          <p>Elige tu sala o la plataforma de transmisión y sigue las ponencias desde donde estés.</p>
+          <h2><span data-n-inst>32</span> institutos, una sola red</h2>
+          <p>Somos la Red de Institutos de Educación Superior Técnicos y Tecnológicos. <span class="solo-ancho">Pasa el cursor por un logo para ver su nombre y haz clic para abrir su ficha.</span></p>
           <div class="actions">
-            <a class="btn btn-teal" href="#" data-link="zoom-tecnico" data-label="Sala Zoom, track técnico">Sala Zoom · Track Técnico</a>
-            <a class="btn btn-teal" href="#" data-link="zoom-gestion" data-label="Sala Zoom, gestión y sociedad">Sala Zoom · Gestión y Sociedad</a>
-            <a class="btn btn-fire" href="#" data-link="youtube-dia1" data-label="YouTube, día 1">YouTube · Día 1</a>
-            <a class="btn btn-fire" href="#" data-link="youtube-dia2" data-label="YouTube, día 2">YouTube · Día 2</a>
+            <a class="btn btn-teal" href="#institutos">Ver los institutos</a>
+            <a class="btn btn-fire" href="#quienes">Conocer la red</a>
           </div>
         </div></div>
       </article>
@@ -725,10 +850,10 @@ nav a.active,.sub-toggle.active{color:var(--nav-hover);box-shadow:inset 0 -3px 0
           <g fill="#fff"><circle cx="90" cy="300" r="6"/><circle cx="120" cy="160" r="6"/><circle cx="480" cy="200" r="6"/><circle cx="250" cy="380" r="6"/></g>
         </svg>
         <div class="wrap"><div class="copy">
-          <span class="eyebrow">Nuestra red</span>
-          <h2>Institutos técnicos y tecnológicos trabajando juntos</h2>
-          <p>Conoce a los institutos miembros y los proyectos que desarrollan en conjunto.</p>
-          <div class="actions"><a class="btn btn-light" href="#institutos">Conocer institutos</a></div>
+          <span class="eyebrow">Actividades</span>
+          <h2>Congresos, talleres y webinars de la red</h2>
+          <p>Revisa las próximas fechas y pide información del evento que te interese.</p>
+          <div class="actions"><a class="btn btn-light" href="#actividades">Ver actividades</a></div>
         </div></div>
       </article>
 
@@ -760,43 +885,53 @@ nav a.active,.sub-toggle.active{color:var(--nav-hover);box-shadow:inset 0 -3px 0
 <!-- >>> CONTENIDO PRINCIPAL: cada seccion es un bloque data-view. El menu, cabecera, pie y chatbot NO estan aqui: los crea el JavaScript -->
 <main class="main" id="main">
   <div class="content">
-    <!-- >>> SECCION INICIO (#inicio): bienvenida, proximo evento y atajos -->
+    <!-- >>> SECCION INICIO (#inicio): bienvenida, proximo evento y novedades -->
 <div class="view" data-view="inicio" id="v-inicio">
-    <section>
-      <h2>Impulsando la formación técnica y tecnológica</h2>
-      <p class="lead">Bienvenido a <strong>RIESTT</strong>, la Red de Institutos de Educación Superior Técnicos y Tecnológicos. Es un espacio donde los institutos comparten experiencias, organizan eventos y fortalecen la formación de sus estudiantes y docentes.</p>
-      <p class="body">Aquí encuentras los eventos de la red, los cursos de capacitación y las novedades de cada instituto miembro. El contenido se actualiza con las actividades que realiza la red.</p>
-      <div class="pillars">
-        <div><h3>Formación</h3><p>Programas y cursos que acercan la educación superior técnica a las necesidades del territorio.</p></div>
-        <div><h3>Vinculación</h3><p>Proyectos conjuntos con empresas, comunidades y organismos públicos.</p></div>
-        <div><h3>Innovación</h3><p>Espacios para presentar investigaciones, prototipos y experiencias de docencia.</p></div>
+    <section class="home-top">
+      <div class="home-intro">
+        <h2>Impulsando la formación técnica y tecnológica</h2>
+        <p class="lead">Bienvenido a <strong>RIESTT</strong>, la Red de Institutos de Educación Superior Técnicos y Tecnológicos. Es un espacio donde los institutos comparten experiencias, organizan eventos y fortalecen la formación de sus estudiantes y docentes.</p>
+        <p class="body">Aquí encuentras los eventos de la red, los cursos de capacitación y las novedades de cada instituto miembro. El contenido se actualiza con las actividades que realiza la red.</p>
+        <p class="more"><a class="btn btn-fire" href="#quienes">Conocer la red</a></p>
       </div>
-      <p class="more"><a class="btn btn-fire" href="#quienes">Conocer la red</a></p>
+      <div class="home-next">
+        <h2>Próximo evento</h2>
+        <div class="proximo"></div>
+        <div class="accesos" hidden></div>
+        <p class="more"><a class="tlink" href="#actividades">Ver todas las actividades</a></p>
+      </div>
     </section>
-    <section>
-      <h2>Próximo evento</h2>
-      <div class="proximo"></div>
-      <p class="more"><a class="btn btn-teal" href="#actividades">Ver todas las actividades</a></p>
+    <section class="home-news" id="home-news" hidden>
+      <div class="sec-head"><h2>Novedades de la red</h2><a class="tlink" href="#boletin">Leer el boletín completo</a></div>
+      <ul class="news" id="news-home"></ul>
     </section>
     </div>
     <!-- >>> SECCION QUIENES SOMOS (#quienes): AQUI se escribe el texto institucional -->
 <div class="view" data-view="quienes" id="v-quienes" hidden>
     <section>
       <h1 class="page-title">Quiénes somos</h1>
-      <p class="lead"><strong>RIESTT</strong> es la Red de Institutos de Educación Superior Técnicos y Tecnológicos. Reúne a institutos que trabajan juntos para mejorar la formación de sus estudiantes y docentes.</p>
-      <p class="body">Compartimos experiencias, organizamos eventos y capacitaciones, y impulsamos proyectos que responden a las necesidades de cada territorio.</p>
-      <div class="pillars">
+      <div class="about">
+        <div>
+          <p class="lead"><strong>RIESTT</strong> es la Red de Institutos de Educación Superior Técnicos y Tecnológicos. Reúne a institutos que trabajan juntos para mejorar la formación de sus estudiantes y docentes.</p>
+          <p class="body">Compartimos experiencias, organizamos eventos y capacitaciones, e impulsamos proyectos que responden a las necesidades de cada territorio.</p>
+        </div>
+        <div class="about-do">
+          <h2 class="sub-title">Qué hacemos en red</h2>
+          <ul class="plain">
+            <li>Organizamos congresos, talleres y webinars abiertos a docentes y estudiantes.</li>
+            <li>Ofrecemos cursos cortos de capacitación.</li>
+            <li>Publicamos un boletín con las novedades de los institutos.</li>
+            <li>Impulsamos proyectos conjuntos entre institutos, empresas y comunidades.</li>
+          </ul>
+        </div>
+      </div>
+      <h2 class="sub-title">Ejes de trabajo</h2>
+      <div class="pillars ejes">
         <div><h3>Formación</h3><p>Programas y cursos que acercan la educación superior técnica a las necesidades del territorio.</p></div>
         <div><h3>Vinculación</h3><p>Proyectos conjuntos con empresas, comunidades y organismos públicos.</p></div>
         <div><h3>Innovación</h3><p>Espacios para presentar investigaciones, prototipos y experiencias de docencia.</p></div>
       </div>
-      <h2 class="sub-title">Qué hacemos en red</h2>
-      <ul class="plain">
-        <li>Organizamos congresos, talleres y webinars abiertos a docentes y estudiantes.</li>
-        <li>Ofrecemos cursos cortos de capacitación.</li>
-        <li>Publicamos un boletín con las novedades de los institutos.</li>
-        <li>Impulsamos proyectos conjuntos entre institutos, empresas y comunidades.</li>
-      </ul>
+      <p class="more about-links"><a class="btn btn-teal" href="#institutos">Ver los institutos miembros</a><a class="btn btn-fire" href="#directiva">Conocer la directiva</a></p>
     </section>
     </div>
     <!-- >>> SECCION DIRECTIVA (#directiva): se llena sola desde DATOS.directiva -->
@@ -827,6 +962,7 @@ nav a.active,.sub-toggle.active{color:var(--nav-hover);box-shadow:inset 0 -3px 0
       <h1 class="page-title">Actividades y eventos</h1>
       <p class="body">Congresos, talleres y webinars de la red. Filtra por tipo y pide información de cualquiera.</p>
       <div class="proximo"></div>
+      <div class="accesos" hidden></div>
       <div class="chips" id="chips" role="group" aria-label="Filtrar eventos por tipo">
         <button class="chip" type="button" data-cat="Todos" aria-pressed="true">Todos</button>
         <button class="chip" type="button" data-cat="Congreso" aria-pressed="false">Congresos</button>
@@ -836,23 +972,12 @@ nav a.active,.sub-toggle.active{color:var(--nav-hover);box-shadow:inset 0 -3px 0
       <ul class="evlist" id="evlist"></ul>
     </section>
     </div>
-    <!-- >>> SECCION CONGRESOS (#congresos): "proximamente" -->
+    <!-- >>> SECCION CONGRESOS (#congresos): aviso de seccion en preparacion -->
 <div class="view" data-view="congresos" id="v-congresos" hidden>
     <section>
       <div class="cong">
-        <div class="cong-ico" aria-hidden="true">
-          <svg viewBox="0 0 120 120" fill="none"><circle class="r1" cx="60" cy="60" r="52"/><circle class="r2" cx="60" cy="60" r="36"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="42" r="9"/><path d="M42 80c2-12 10-18 18-18s16 6 18 18"/></g></svg>
-        </div>
-        <span class="badge-soon">Próximamente</span>
         <h1 class="page-title">Congresos RIESTT</h1>
-        <p class="lead">Estamos preparando esta sección. Muy pronto encontrarás aquí los congresos de la red.</p>
-        <div class="cong-bar" role="progressbar" aria-label="Sección en proceso" aria-valuetext="En proceso"><i></i></div>
-        <p class="cong-state">En proceso</p>
-        <ul class="cong-steps">
-          <li><b>Programa</b><span>Próximamente</span></li>
-          <li><b>Ponentes</b><span>Próximamente</span></li>
-          <li><b>Inscripción</b><span>Próximamente</span></li>
-        </ul>
+        <p class="lead">Estamos preparando esta sección. Cuando la red anuncie su próximo congreso, aquí encontrarás el programa, los ponentes y la inscripción.</p>
         <div class="actions-row">
           <button class="btn btn-teal" type="button" data-ask="Quiero que me avisen cuando estén disponibles los congresos de RIESTT">Avísame cuando esté lista</button>
           <a class="btn btn-fire" href="#actividades">Ver actividades</a>
@@ -896,9 +1021,9 @@ nav a.active,.sub-toggle.active{color:var(--nav-hover);box-shadow:inset 0 -3px 0
     </section>
     </div>
   </div>
-  <!-- >>> BARRA LATERAL de institutos: la dibuja el JavaScript (bloque "if(lat)") -->
-<aside class="side" id="lateral" aria-label="Institutos miembros"></aside>
 </main>
+<!-- >>> CINTA DE INSTITUTOS (franja de logos antes del pie): la dibuja el JavaScript (bloque "if(lat)") -->
+<section class="cinta" id="lateral" aria-label="Institutos miembros de la red"></section>
 <script>
 /* Datos editables de RIESTT.
    Cambia aquí textos, fechas y enlaces. Los enlaces vacíos ("") muestran "Enlace pendiente". */
@@ -908,7 +1033,7 @@ window.DATOS = {
   correo: "correo@tu-dominio.edu.ec",
 
   /* Botones del banner de accesos al evento */
-/* >>> DATOS.enlaces: botones del banner (Zoom / YouTube). Vacio = "Enlace pendiente" */
+/* >>> DATOS.enlaces: enlaces de Zoom / YouTube del evento. Vacios = no se muestra nada; al escribir uno aparece el bloque "Accesos al evento" en Inicio y Actividades */
   enlaces: {
     "zoom-tecnico": "",
     "zoom-gestion": "",
@@ -917,7 +1042,7 @@ window.DATOS = {
   },
 
   /* Redes sociales de la red */
-/* >>> DATOS.redes: Facebook, X, LinkedIn, YouTube, Instagram */
+/* >>> DATOS.redes: Facebook, X, LinkedIn, YouTube, Instagram. Solo se muestran las redes que tienen enlace */
   redes: { facebook: "", x: "", linkedin: "", youtube: "", instagram: "" },
 
   /* Institutos miembros (32, lista oficial). url: enlace al sitio; logo: imagen; ciudad, descripcion, mision, vision: texto de la ficha;
@@ -1040,7 +1165,7 @@ function navHTML(){
   }).join("");
 }
 function socHTML(){
-  return REDES.map(function(r){return '<a class="soc '+r[1]+'" href="#" data-link="red:'+r[0]+'" data-label="'+r[3]+'" aria-label="'+r[3]+'">'+r[2]+'</a>'}).join("");
+  return REDES.filter(function(r){return (D.redes||{})[r[0]]}).map(function(r){return '<a class="soc '+r[1]+'" href="#" data-link="red:'+r[0]+'" data-label="'+r[3]+'" aria-label="'+r[3]+'">'+r[2]+'</a>'}).join("");
 }
 /* >>> CABECERA: logo, menu y boton de tema claro/oscuro (se crea desde aqui) */
 var headerHTML=
@@ -1051,14 +1176,14 @@ var headerHTML=
 +'<nav id="menu" aria-label="Principal"><ul>'+navHTML()
 +'<li><button class="icon-btn" id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></li>'
 +'</ul></nav></div></header>'
-+'<div class="rail" aria-label="Redes sociales">'+socHTML()+'</div>';
++(socHTML()?'<div class="rail" aria-label="Redes sociales">'+socHTML()+'</div>':'');
 
 /* >>> PIE DE PAGINA: textos del pie */
 var footerHTML=
 '<footer class="foot"><div class="wrap">'
 +'<div><span class="logo logo-foot" role="img" aria-label="RIESTT"></span><p>Formación, vinculación e innovación en red.</p><p class="web">riestt.com</p></div>'
 +'<div><h3>Secciones</h3><ul><li><a href="#quienes">Quiénes somos</a></li><li><a href="#directiva">Directiva</a></li><li><a href="#institutos">Institutos miembros</a></li><li><a href="#actividades">Actividades</a></li><li><a href="#congresos">Congresos</a></li><li><a href="#cursos">Cursos</a></li><li><a href="#boletin">Boletín</a></li><li><a href="#contacto">Contacto</a></li></ul></div>'
-+'<div><h3>Síguenos</h3><div class="socs">'+socHTML()+'</div></div>'
++(socHTML()?'<div><h3>Síguenos</h3><div class="socs">'+socHTML()+'</div></div>':'')
 +'<p class="copyright"><span>© 2026 RIESTT. Todos los derechos reservados.</span><span class="dev">Desarrollado por J.A</span></p></div></footer>';
 
 /* >>> CHATBOT (1/2) ESTRUCTURA: boton flotante y ventana */
@@ -1131,11 +1256,22 @@ function fichaHTML(i,k,vis){
     +'<a class="btn btn-teal" href="'+(pend?"#":esc(i.url))+'"'+(pend?' data-pending="1"':' target="_blank" rel="noopener"')+' data-label="'+esc(i.nombre)+'">Visitar sitio web</a></div></div>';
 }
 var lat=$("#lateral");
-/* >>> BARRA LATERAL: logos de institutos */
+/* >>> CINTA DE INSTITUTOS: logos en movimiento antes del pie; clic abre la ficha */
 if(lat){
-  lat.innerHTML='<a class="side-title" href="#institutos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 19v-6h6v6M3 19h18"/></svg>Institutos miembros <em class="cnt">'+(D.institutos||[]).length+'</em></a>'
-    +'<div class="tiles">'+(D.institutos||[]).map(tileHTML).join("")+'</div>';
+  var LC=D.institutos||[];
+  var cintaItem=function(i,k,dup){
+    return '<button type="button" class="ci" data-k="'+k+'"'+(dup?' tabindex="-1" aria-hidden="true"':'')+' aria-label="'+esc(i.nombre)+'. Abrir ficha" title="'+esc(i.nombre)+'">'
+      +(i.logo?'<img src="'+esc(i.logo)+'" alt="" loading="lazy">':'<span>'+esc((i.sigla||"").slice(0,4))+'</span>')+'</button>';
+  };
+  lat.innerHTML='<div class="wrap cinta-head"><h2>Los '+LC.length+' institutos de la red</h2><a class="tlink" href="#institutos">Ver todos los institutos</a></div>'
+    +'<div class="cinta-view"><div class="cinta-track">'+LC.map(function(i,k){return cintaItem(i,k,false)}).join("")+LC.map(function(i,k){return cintaItem(i,k,true)}).join("")+'</div></div>';
+  lat.addEventListener("click",function(e){
+    var b=e.target.closest(".ci");if(!b)return;
+    var k=+b.getAttribute("data-k");go("institutos");
+    setTimeout(function(){if(window.RIESTT_VER)window.RIESTT_VER(k)},380);
+  });
 }
+$$("[data-n-inst]").forEach(function(el){el.textContent=(D.institutos||[]).length});
 var dv=$("#directiva-lista");
 /* >>> DIRECTIVA: dibuja las tarjetas de la directiva */
 if(dv){
@@ -1274,6 +1410,16 @@ if(hero){
   mark();paint(false);pauseIcon();sync();
 }
 
+/* >>> ACCESOS AL EVENTO: botones de Zoom / YouTube. Solo aparecen cuando DATOS.enlaces tiene algun enlace escrito */
+(function(){
+  var ET={"zoom-tecnico":"Sala Zoom: track técnico","zoom-gestion":"Sala Zoom: gestión y sociedad","youtube-dia1":"YouTube: día 1","youtube-dia2":"YouTube: día 2"};
+  var E=D.enlaces||{},bt="";
+  Object.keys(E).forEach(function(k){
+    if(E[k])bt+='<a class="btn '+(k.indexOf("youtube")===0?"btn-fire":"btn-teal")+'" href="'+esc(E[k])+'" target="_blank" rel="noopener">'+esc(ET[k]||k)+'</a>';
+  });
+  if(bt)$$(".accesos").forEach(function(a){a.innerHTML='<b>Accesos al evento</b><div class="actions">'+bt+'</div>';a.hidden=false});
+})();
+
 /* ---------- Eventos ---------- */
 var EVENTS=(D.eventos||[]).map(function(e){
   return {title:e.titulo,cat:e.tipo,mode:e.modalidad,time:e.hora,start:new Date(e.fecha+"T"+e.hora+":00")};
@@ -1341,6 +1487,16 @@ if(nw){
   }).join("");
 }
 
+/* >>> NOVEDADES EN INICIO: las 3 mas recientes de DATOS.boletines */
+var nh=$("#news-home");
+if(nh&&(D.boletines||[]).length){
+  nh.innerHTML=(D.boletines||[]).slice().sort(function(a,b){return a.fecha<b.fecha?1:-1}).slice(0,3).map(function(b){
+    var d=new Date(b.fecha+"T00:00:00");
+    return '<li><time datetime="'+esc(b.fecha)+'">'+d.getDate()+" "+MES[d.getMonth()].slice(0,3)+" "+d.getFullYear()+'</time><div><span class="tag">'+esc(b.etiqueta)+'</span><h3>'+esc(b.titulo)+'</h3><p>'+esc(b.texto)+'</p></div></li>';
+  }).join("");
+  $("#home-news").hidden=false;
+}
+
 /* ---------- Pedir información: lleva al formulario con el mensaje listo ---------- */
 var form=$("#form");
 function ask(text){
@@ -1355,7 +1511,7 @@ document.addEventListener("click",function(e){
 
 /* ---------- Contacto ---------- */
 if(form){
-  var mail=$("#correo");if(mail)mail.textContent=D.correo||"";
+  var mail=$("#correo");if(mail){var okm=D.correo&&D.correo.indexOf("tu-dominio")<0;mail.textContent=okm?D.correo:"";mail.parentNode.hidden=!okm}
   try{
     var pre=sessionStorage.getItem("riestt-msg");
     if(pre){sessionStorage.removeItem("riestt-msg");$("#f-mensaje").value=pre+"."}
@@ -1506,7 +1662,7 @@ var TOPICS={
     return {t:["RIESTT reúne a **"+n+" institutos** técnicos y tecnológicos 🏫"+(con?" y ya hay "+con+" con su ficha completa.":"."),"Escríbeme la sigla o el nombre de uno (por ejemplo «ITSO» o «Sucre») y te cuento su misión, visión y quién lo representa."],go:[{label:"Ver los institutos",to:"institutos"}]}
   }},
   directiva:{label:"👥 Directiva",k:["directiva","presidente","presidenta","vicepresidente","vicepresidenta","secretaria","secretario","tesorera","tesorero","vocal","vocales","autoridades","lidera","preside"],run:function(nt){return directivaAnswer(nt||"")}},
-  congresos:{label:"🎤 Congresos",k:["congreso","congresos","zoom","transmision","youtube","sala","salas","ponencia","ponencias","ponente"],run:function(){return {t:["Los congresos de la red se transmiten por Zoom y YouTube, con salas por eje temático 🎤","La sección está en construcción y pronto tendrá programa, ponentes y enlaces."],go:[{label:"Ir a Congresos",to:"congresos"},{label:"Ver eventos",to:"actividades"}]}}},
+  congresos:{label:"🎤 Congresos",k:["congreso","congresos","zoom","transmision","youtube","sala","salas","ponencia","ponencias","ponente"],run:function(){return {t:["La sección de congresos está en preparación 🎤","Cuando la red anuncie uno, ahí estarán el programa, los ponentes y la inscripción."],go:[{label:"Ir a Congresos",to:"congresos"},{label:"Ver eventos",to:"actividades"}]}}},
   boletin:{label:"📰 Boletín",k:["boletin","noticias","novedades","convocatoria","convocatorias","convenio","convenios","logros"],run:function(){return {t:["En el boletín están las novedades de la red: convocatorias, convenios y logros de los institutos 📰"],go:[{label:"Leer el boletín",to:"boletin"}]}}},
   inscripcion:{label:"✍️ Inscripciones",k:["inscribir","inscribirme","inscripcion","inscripciones","matricula","matricularme","costo","costos","precio","precios","cuesta","pago","participar","registrarme"],run:function(){return {t:["Las inscripciones y los costos dependen de cada evento o curso ✍️","Usa «Pedir información» en el que te interese y el equipo te responderá."],go:[{label:"Ver eventos",to:"actividades"},{label:"Ver cursos",to:"cursos"}]}}},
   contacto:{label:"✉️ Contacto",k:["contacto","contactar","contactarlos","correo","email","telefono","escribir","escribirles","humano","persona","hablar","comunicarme","whatsapp","soporte","ayuda humana"],run:function(){return {t:["Con gusto te pone en contacto el equipo ✉️","Déjanos tu mensaje en el formulario y te responderán."],go:[{label:"Ir al formulario",to:"contacto"}]}}},
